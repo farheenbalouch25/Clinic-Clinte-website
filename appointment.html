@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePlus Clinic | Book Appointment</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Care<span>Plus</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointment.html" class="active">Appointment</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
+
+  <!-- Appointment Form Section -->
+  <section class="appointment">
+    <h1>Book Your Appointment</h1>
+    <p>Fill out the form below and we’ll confirm your booking as soon as possible.</p>
+
+    <form id="appointmentForm" onsubmit="return validateForm()">
+      <div class="form-group">
+        <label>Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" placeholder="03XX-XXXXXXX">
+      </div>
+
+      <div class="form-group">
+        <label>Select Department:</label>
+        <select id="department">
+          <option value="">-- Choose Department --</option>
+          <option>Cardiology</option>
+          <option>Dental</option>
+          <option>Pediatrics</option>
+          <option>Orthopedics</option>
+          <option>Dermatology</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Date:</label>       
+        <input type="date" id="date">
+      </div>
+
+      <div class="form-group">
+        <label>Message (Optional):</label>
+        <textarea id="message" rows="4" placeholder="Any specific request..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Submit Appointment</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 CarePlus Clinic | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
+
