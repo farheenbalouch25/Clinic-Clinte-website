@@ -46,7 +46,7 @@ if (appointmentForm) {
       alert("Something went wrong. Please try again.");
     });
   });
-}
+} 
 
 
 // ✅ 2. Handle Contact Form (if exists)
