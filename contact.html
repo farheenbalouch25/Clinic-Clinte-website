@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CarePlus Clinic | Contact Us</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+
+  <!-- ✅ Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-analytics.js"></script>
+
+  <!-- ✅ Your main JS file -->
+  <script defer src="app.js"></script>
 </head>
 <body>
   <!-- Navbar -->
@@ -51,7 +58,8 @@
       <!-- Contact Form -->
       <div class="contact-form">
         <h3>Send a Message</h3>
-        <form id="contactForm" onsubmit="return validateContact()">
+        <!-- ✅ Removed old validation and connected with Firebase -->
+        <form id="contactForm">
           <div class="form-group">
             <label>Name:</label>
             <input type="text" id="contactName" placeholder="Enter your name">
@@ -90,4 +98,3 @@
   <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 </html>
-

@@ -1,68 +1,80 @@
-// Toggle mobile menu
-function toggleMenu() {
-  document.querySelector(".nav-links").classList.toggle("active");   
+// ✅ Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBCGaIHTKz6CzTapx0s166d6LFQCXE9Pio",
+  authDomain: "careplus-clinic.firebaseapp.com",
+  databaseURL: "https://careplus-clinic-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "careplus-clinic",
+  storageBucket: "careplus-clinic.appspot.com",
+  messagingSenderId: "571839539981",
+  appId: "1:571839539981:web:c4c9e3ce21d0405a8b9e44"
+};
 
-  // This is a JavaScript DOM method that lets you select elements from your HTML — similar to CSS selectors.
+// ✅ Initialize Firebase
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.database();
+
+
+// ✅ 1. Handle Appointment Form (if exists)
+const appointmentForm = document.getElementById("appointmentForm");
+if (appointmentForm) {
+  appointmentForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const department = document.getElementById("department").value.trim();
+    const doctor = document.getElementById("doctor").value.trim();
+    const date = document.getElementById("date").value.trim();
+
+    if (!name || !email || !department || !doctor || !date) {
+      alert("⚠️ Please fill all fields before submitting!");
+      return;
+    }
+
+    db.ref("appointments").push({
+      name, email, department, doctor, date,
+      timestamp: new Date().toISOString()
+    })
+    .then(() => {
+      alert("✅ Appointment booked successfully!");
+      appointmentForm.reset();
+    })
+    .catch(error => {
+      console.error("❌ Error saving appointment:", error);
+      alert("Something went wrong. Please try again.");
+    });
+  });
 }
 
-// Validate appointment form
-function validateForm() {
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const department = document.getElementById("department").value;
-  const date = document.getElementById("date").value;
 
-  if (!name || !email || !phone || !department || !date) {
-    alert("Please fill out all required fields!");
-    return false;
-  }
+// ✅ 2. Handle Contact Form (if exists)
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  // Basic email validation
-  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-  if (!email.match(emailPattern)) {
-    alert("Invalid email format!");
-    return false;
-  }
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
 
-  // Basic phone validation
-  const phonePattern = /^03[0-9]{2}-[0-9]{7}$/;
-  if (!phone.match(phonePattern)) {
-    alert("Invalid phone number! Use format 03XX-XXXXXXX");
-    return false;
-  }
+    if (!name || !email || !message) {
+      alert("⚠️ Please fill all fields before submitting!");
+      return;   
+    }
 
-  alert(`✅ Appointment submitted successfully!\n\nThank you, ${name}. We’ll contact you soon.`);
-  document.getElementById("appointmentForm").reset();
-  return false; // Prevent actual form submission (for demo)
+    db.ref("contacts").push({
+      name, email, message,
+      timestamp: new Date().toISOString()
+    })
+    .then(() => {
+      alert("✅ Message sent successfully!");
+      contactForm.reset();
+    })
+    .catch(error => {
+      console.error("❌ Error saving contact:", error);
+      alert("Something went wrong. Please try again.");
+    });
+  });
 }
-
-
-
-// Validate contact form
-function validateContact() {
-  const name = document.getElementById("contactName").value.trim();
-    
-  //trim() ek string method hai jo kisi text (string) ke starting aur ending spaces ko remove (delete) kar deta hai.
-// It doesn’t change the original string — it returns a new cleaned string. 
-
-
-  const email = document.getElementById("contactEmail").value.trim();
-  const message = document.getElementById("contactMessage").value.trim();
-
-  if (!name || !email || !message) {
-    alert("⚠️ Please fill out all fields before submitting!");
-    return false;
-  }
-
-  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-  if (!email.match(emailPattern)) {
-    alert("Invalid email format!");
-    return false;
-  }
-
-  alert(`📩 Thank you, ${name}! Your message has been sent successfully.`);
-  document.getElementById("contactForm").reset();
-  return false; // Prevent actual form submission (for demo)
-}
-n
