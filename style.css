@@ -340,7 +340,7 @@ footer {
   opacity: 0;
   transform: translateY(20px);
   animation: fadeUp 1s ease forwards;
-}
+}  
    
 .hero h1 { animation-delay: 0.2s; }
 .hero p { animation-delay: 0.5s; }

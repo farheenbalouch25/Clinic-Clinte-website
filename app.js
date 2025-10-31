@@ -40,7 +40,7 @@ if (appointmentForm) {
     .then(() => {
       alert("✅ Appointment booked successfully!");
       appointmentForm.reset();
-    })
+    })   
     .catch(error => {
       console.error("❌ Error saving appointment:", error);
       alert("Something went wrong. Please try again.");
