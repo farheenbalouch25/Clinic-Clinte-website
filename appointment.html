@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>    
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CarePlus Clinic | Book Appointment</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-analytics.js"></script>
+>
 </head>
 <body>
   <!-- Navbar -->   
@@ -13,7 +17,7 @@
     <nav>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="services.html">Departments</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="doctors.html">Doctors</a></li>
         <li><a href="appointment.html" class="active">Appointment</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -59,7 +63,7 @@
         <label>Preferred Date:</label>
         <input type="date" id="date" required>
       </div>
-
+   
       <div class="form-group">
         <label>Message (Optional):</label>
         <textarea id="message" rows="4" placeholder="Any specific request..."></textarea>
@@ -74,9 +78,9 @@
     <p>&copy; 2025 CarePlus Clinic | All Rights Reserved</p>
   </footer>
 
-  <!-- Firebase Scripts -->
-<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+ 
+
+
   
   <script src="app.js"></script>
 </body>

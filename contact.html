@@ -6,13 +6,12 @@
   <title>CarePlus Clinic | Contact Us</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- ✅ Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-analytics.js"></script>
-
-  <!-- ✅ Your main JS file -->
-  <script defer src="app.js"></script>
+ 
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-analytics.js"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <!-- Navbar -->
@@ -21,7 +20,7 @@
     <nav>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="services.html">Departments</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="doctors.html">Doctors</a></li>
         <li><a href="appointment.html">Appointment</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
@@ -58,21 +57,20 @@
       <!-- Contact Form -->
       <div class="contact-form">
         <h3>Send a Message</h3>
-        <!-- ✅ Removed old validation and connected with Firebase -->
         <form id="contactForm">
           <div class="form-group">
             <label>Name:</label>
-            <input type="text" id="contactName" placeholder="Enter your name">
+            <input type="text" id="contactName" placeholder="Enter your name" required>
           </div>
 
           <div class="form-group">
             <label>Email:</label>
-            <input type="email" id="contactEmail" placeholder="Enter your email">
+            <input type="email" id="contactEmail" placeholder="Enter your email" required>
           </div>
 
           <div class="form-group">
             <label>Message:</label>
-            <textarea id="contactMessage" rows="4" placeholder="Type your message here..."></textarea>
+            <textarea id="contactMessage" rows="4" placeholder="Type your message here..." required></textarea>
           </div>
 
           <button type="submit" class="btn">Send Message</button>
@@ -80,7 +78,7 @@
       </div>
     </div>
 
-    <!-- Google Map -->   
+    <!-- Google Map -->      
     <div class="map">
       <iframe   
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.077896520894!2d67.00113657435864!3d24.861462977937407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33dfb504b18ff%3A0x99de0b992b0dfb6e!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1695211234567!5m2!1sen!2s"
@@ -93,8 +91,7 @@
   <footer>
     <p>&copy; 2025 CarePlus Clinic | All Rights Reserved</p>
   </footer>
+  <script defer src="app.js"></script>
 
-  <!-- FontAwesome for social icons -->
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 </html>
